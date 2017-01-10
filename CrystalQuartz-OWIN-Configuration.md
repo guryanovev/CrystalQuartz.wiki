@@ -82,7 +82,23 @@ public void Configuration(IAppBuilder app)
 
 #### 2.1.2 Scheduler Func provider
 
-[tbd]
+Depending on your application lifecycle, you might have no `IScheduler` instance ready at the moment of OWIN environment setup. For these case you can use a `Func<IScheduler>` instance as a first argument of `UseCrystalQuartz` call:
+
+```C#
+public void Configuration(IAppBuilder app)
+{
+    app.UseCrystalQuartz(() => GetSchedulerInstance());
+}
+```
+
+For example, you can get it from an IoC container:
+
+```C#
+public void Configuration(IAppBuilder app)
+{
+    app.UseCrystalQuartz(() => container.Resolve<IScheduler>());
+}
+```
 
 #### 2.1.3 Legacy Scheduler provider
 
