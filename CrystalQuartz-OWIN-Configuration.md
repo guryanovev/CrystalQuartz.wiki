@@ -26,5 +26,37 @@ The `UseCrystalQuartz` is an extension method that adds panel middleware to your
 
 ### 2.1 Configuration - Scheduler
 
-If you already have the `IScheduler` object instance then you can pass it directly to the configuration extension method.
+If you already have the `IScheduler` object instance then you can pass it directly to the configuration extension method:
+
+```C#
+public void Configuration(IAppBuilder app)
+{
+    IScheduler scheduler = StdSchedulerFactory.GetDefaultScheduler();
+
+    // define the job and tie it to our HelloJob class
+    IJobDetail job = JobBuilder.Create<HelloJob>()
+        .WithIdentity("job1", "group1")
+        .Build();
+
+    // Trigger the job to run now, and then repeat every 10 seconds
+    ITrigger trigger = TriggerBuilder.Create()
+        .WithIdentity("trigger1", "group1")
+        .StartNow()
+        .WithSimpleSchedule(x => x
+        .WithIntervalInSeconds(10)
+        .RepeatForever())
+        .Build();
+
+    // Tell quartz to schedule the job using our trigger
+    scheduler.ScheduleJob(job, trigger);
+
+    scheduler.Start();
+
+    /*
+     * Init CrystalQuartz Panel with scheduler instance.
+     */
+    app.UseCrystalQuartz(scheduler);
+}
+```
+
 [tbd]
