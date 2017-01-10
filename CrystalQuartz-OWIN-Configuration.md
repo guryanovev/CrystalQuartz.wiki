@@ -26,6 +26,8 @@ The `UseCrystalQuartz` is an extension method that adds panel middleware to your
 
 ### 2.1 Configuration - Scheduler
 
+#### 2.1.1 Scheduler instance
+
 If you already have the `IScheduler` object instance then you can pass it directly to the configuration extension method:
 
 ```C#
@@ -58,5 +60,17 @@ public void Configuration(IAppBuilder app)
     app.UseCrystalQuartz(scheduler);
 }
 ```
+
+[tbd]
+
+#### 2.1.2 Scheduler Func provider
+
+[tbd]
+
+#### 2.1.3 Legacy Scheduler provider
+
+[tbd]
+
+### 2.2 Options
 
 [tbd]
