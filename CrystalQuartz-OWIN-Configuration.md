@@ -61,7 +61,24 @@ public void Configuration(IAppBuilder app)
 }
 ```
 
-[tbd]
+Using this technic you can manually configure panel to work with remote scheduler:
+
+```C#
+public void Configuration(IAppBuilder app)
+{
+    NameValueCollection properties = new NameValueCollection();
+    properties["quartz.scheduler.proxy"] = "true";
+    properties["quartz.scheduler.proxy.address"] = "tcp://localhost:555/QuartzScheduler"; // YOUR URL HERE
+
+    ISchedulerFactory schedulerFactory = new StdSchedulerFactory(properties);
+    IScheduler scheduler = schedulerFactory.GetScheduler();
+
+    /*
+     * Init CrystalQuartz Panel with Remote scheduler instance.
+     */
+    app.UseCrystalQuartz(scheduler);
+}
+```
 
 #### 2.1.2 Scheduler Func provider
 
