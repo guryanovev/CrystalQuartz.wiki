@@ -61,7 +61,7 @@ public void Configuration(IAppBuilder app)
 }
 ```
 
-Using this technic you can manually configure panel to work with remote scheduler:
+Using this technic you can manually configure panel to work with a remote scheduler:
 
 ```C#
 public void Configuration(IAppBuilder app)
@@ -82,7 +82,7 @@ public void Configuration(IAppBuilder app)
 
 #### 2.1.2 Scheduler Func provider
 
-Depending on your application lifecycle, you might have no `IScheduler` instance ready at the moment of OWIN environment setup. For these case you can use a `Func<IScheduler>` instance as a first argument of `UseCrystalQuartz` call:
+Depending on your application lifecycle, you might have no `IScheduler` instance ready at the moment of OWIN environment setup. For this case you can use a `Func<IScheduler>` instance as a first argument of `UseCrystalQuartz` call:
 
 ```C#
 public void Configuration(IAppBuilder app)
@@ -96,6 +96,7 @@ For example, you can get it from an IoC container:
 ```C#
 public void Configuration(IAppBuilder app)
 {
+    /* ... */
     app.UseCrystalQuartz(() => container.Resolve<IScheduler>());
 }
 ```
