@@ -107,7 +107,37 @@ Non-OWIN version of CrystalQuartz Panel uses internal `ISchedulerProvider` abstr
 instance. You can pass an instance of `ISchedulerProvider` as a first argument of `UseCrystalQuartz` call. That might be helpful in some cases, for example:
 
 * you are migrating from [CrystalQuartz.Simple](http://nuget.org/List/Packages/CrystalQuartz.Simple) to [CrystalQuartz.Owin](http://nuget.org/List/Packages/CrystalQuartz.Owin) and you already have your custom implementation of 
-`ISchedulerProvider`. In this case you can pass the same provider instance.
+`ISchedulerProvider`: 
+
+    ```C#
+    public class MySchedulerProvider : StdSchedulerProvider
+    {
+        protected override void InitScheduler(IScheduler scheduler)
+        {
+            var jobDetail = JobBuilder.Create<HelloJob>()
+                .WithIdentity("myJob")
+                .StoreDurably()
+                .Build();
+
+            var trigger = TriggerBuilder.Create()
+                .WithIdentity("myTrigger")
+                .StartNow()
+                .WithSimpleSchedule(x => x.WithIntervalInMinutes(1).RepeatForever())
+                .Build();
+
+            scheduler.ScheduleJob(jobDetail, trigger);
+        }
+    }
+    ```
+  In this case you can pass the same provider instance to the `UseCrystalQuartz` call:
+
+    ```C#
+    public void Configuration(IAppBuilder app)
+    {
+        /* ... */
+        app.UseCrystalQuartz(new MySchedulerProvider());
+    }
+    ```
 
 * you are going to connect to a remote scheduler. In this case the `RemoteSchedulerProvider` implementation of `ISchedulerProvider` would be more concise than the explicit configuration.
 
