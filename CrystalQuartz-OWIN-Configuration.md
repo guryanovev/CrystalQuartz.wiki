@@ -103,7 +103,13 @@ public void Configuration(IAppBuilder app)
 
 #### 2.1.3 Legacy Scheduler provider
 
-[tbd]
+Non-OWIN version of CrystalQuartz Panel uses internal `ISchedulerProvider` abstraction for getting access to the scheduler 
+instance. You can pass an instance of `ISchedulerProvider` as a first argument of `UseCrystalQuartz` call. That might be helpful in some cases, for example:
+
+* you are migrating from [CrystalQuartz.Simple](http://nuget.org/List/Packages/CrystalQuartz.Simple) to [CrystalQuartz.Owin](http://nuget.org/List/Packages/CrystalQuartz.Owin) and you already have your custom implementation of 
+`ISchedulerProvider`. In this case you can pass the same provider instance.
+
+* you are going to connect to a remote scheduler. In this case the `RemoteSchedulerProvider` implementation of `ISchedulerProvider` would be more concise than the explicit configuration.
 
 ### 2.2 Options
 
