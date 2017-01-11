@@ -160,4 +160,31 @@ instance. You can pass an instance of `ISchedulerProvider` as a first argument o
 
 ### 2.2 Options
 
-[tbd]
+Second (optional) argument of `UseCrystalQuartz` method allows to do some minor panel customizations. The object should be an instance of `CrystalQuartzOptions` class:
+
+```C#
+public class CrystalQuartzOptions
+{
+    public string Path { get; set; }
+
+    public string CustomCssUrl { get; set; }
+}
+```
+
+Usage could be like this:
+
+```C#
+public void Configuration(IAppBuilder app)
+{
+    app.UseCrystalQuartz(
+        new RemoteSchedulerProvider
+        {
+            SchedulerHost = "tcp://localhost:555/QuartzScheduler"
+        },
+        new CrystalQuartzOptions
+        {
+            CustomCssUrl = "...",
+            Path = "..."
+        });
+}
+```
