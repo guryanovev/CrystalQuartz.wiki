@@ -66,9 +66,11 @@ Using this technic you can manually configure panel to work with a remote schedu
 ```C#
 public void Configuration(IAppBuilder app)
 {
+    string url = "tcp://localhost:555/QuartzScheduler"; // YOUR URL HERE
+
     NameValueCollection properties = new NameValueCollection();
     properties["quartz.scheduler.proxy"] = "true";
-    properties["quartz.scheduler.proxy.address"] = "tcp://localhost:555/QuartzScheduler"; // YOUR URL HERE
+    properties["quartz.scheduler.proxy.address"] = url; 
 
     ISchedulerFactory schedulerFactory = new StdSchedulerFactory(properties);
     IScheduler scheduler = schedulerFactory.GetScheduler();
@@ -139,7 +141,20 @@ instance. You can pass an instance of `ISchedulerProvider` as a first argument o
     }
     ```
 
-* you are going to connect to a remote scheduler. In this case the `RemoteSchedulerProvider` implementation of `ISchedulerProvider` would be more concise than the explicit configuration.
+* you are going to connect to a remote scheduler. In this case the `RemoteSchedulerProvider` implementation of `ISchedulerProvider` would be more concise than the explicit configuration:
+
+    ```C#
+    public class Startup
+    {
+        public void Configuration(IAppBuilder app)
+        {
+            app.UseCrystalQuartz(new RemoteSchedulerProvider
+            {
+                SchedulerHost = "tcp://localhost:555/QuartzScheduler"
+            });
+        }
+    }
+    ```
 
 ### 2.2 Options
 
