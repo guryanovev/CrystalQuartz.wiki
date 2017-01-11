@@ -10,7 +10,7 @@ That will add a `CrystalQuartz.Owin.dll` reference to your project. The `Crystal
 
 ## 2. Configuration ##
 
-The generic syntax for panel configuration looks like this:
+As a next step, you need to hook CrystalQuartz middleware into your OWIN environment. It should be done by calling `UseCrystalQuartz` extension method at the moment of pipeline initialization, usualy it is in `Startup.cs` file. The generic syntax for panel configuration looks like this:
 
 ```C#
 /*
@@ -19,12 +19,14 @@ The generic syntax for panel configuration looks like this:
 app.UseCrystalQuartz(schedulerOrProvider, options);
 ```
 
-The `UseCrystalQuartz` is an extension method that adds panel middleware to your environment. The arguments are:
+The arguments are:
 
 * `schedulerOrProvider` is a direct `IScheduler` reference or a provider poining to it;
 * `options` is an optional for panel customization.
 
 ### 2.1 Configuration - Scheduler
+
+This section describes different ways of passing `schedulerOrProvider` argument to the `UseCrystalQuartz` method. You need to pick one of these options.
 
 #### 2.1.1 Scheduler instance
 
