@@ -1,5 +1,8 @@
 This article describes how you can use OWIN version of CrystalQuartz to plug [Quartz.NET](http://www.quartz-scheduler.net/) Scheduler viewer into your application.
 
+1. [Setup](#1-setup)
+2. [Configuration](#2-configuration)
+
 ## 1 Setup ##
 
 As a first step, you need to install [CrystalQuartz.Owin](http://nuget.org/List/Packages/CrystalQuartz.Owin) NuGet package to the target project:
@@ -198,7 +201,7 @@ Once the configuration is done, you can run your project and navigate to `http:/
 
 ## 4 Examples ##
 
-Please check these forking samples demonstrating different cases of using CrystalQuartz with OWIN environment:
+Please check these working samples demonstrating different cases of using CrystalQuartz with OWIN environment:
 
 - [OWIN Self-hosted console app example](//github.com/guryanovev/CrystalQuartz/tree/master/examples/01_Owin_SelfHosted)
 - [OWIN Simple site](//github.com/guryanovev/CrystalQuartz/tree/master/examples/02_Owin_Web_Simple)
