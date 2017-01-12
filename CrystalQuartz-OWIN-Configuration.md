@@ -188,3 +188,6 @@ public void Configuration(IAppBuilder app)
         });
 }
 ```
+
+* `Path` is a url component for the panel. Default is `/quartz'
+* `CustomCssUrl` - a valid url (absolute or relative) to load additional css styles to the panel.
