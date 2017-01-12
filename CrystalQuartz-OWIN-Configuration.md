@@ -1,4 +1,4 @@
-This article describes how you can use OWIN version of CrystalQuartz to plug Quartz.NET Scheduler viewer into your application.
+This article describes how you can use OWIN version of CrystalQuartz to plug [Quartz.NET](http://www.quartz-scheduler.net/) Scheduler viewer into your application.
 
 ## 1 Setup ##
 
@@ -192,11 +192,11 @@ public void Configuration(IAppBuilder app)
 * `Path` is a url component for the panel. Default is `/quartz`
 * `CustomCssUrl` - a valid url (absolute or relative) to load additional css styles to the panel.
 
-3 Running the panel
+## 3 Running the panel ##
 
 Once the configuration is done, you can run your project and navigate to `http://YOUR_URL/quartz` to see the panel UI. 
 
-4 Examples
+## 4 Examples ##
 
 Please check these forking samples demonstrating different cases of using CrystalQuartz with OWIN environment:
 
