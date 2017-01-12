@@ -160,7 +160,7 @@ instance. You can pass an instance of `ISchedulerProvider` as a first argument o
 
 ### 2.2 Options
 
-Second (optional) argument of `UseCrystalQuartz` method allows to do some minor panel customizations. The object should be an instance of `CrystalQuartzOptions` class:
+Second (optional) argument of `UseCrystalQuartz` method allows to do some panel customizations. The object should be an instance of `CrystalQuartzOptions` class:
 
 ```C#
 public class CrystalQuartzOptions
@@ -189,5 +189,5 @@ public void Configuration(IAppBuilder app)
 }
 ```
 
-* `Path` is a url component for the panel. Default is `/quartz'
+* `Path` is a url component for the panel. Default is `/quartz`
 * `CustomCssUrl` - a valid url (absolute or relative) to load additional css styles to the panel.
