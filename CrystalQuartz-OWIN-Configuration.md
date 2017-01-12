@@ -1,6 +1,6 @@
 This article describes how you can use OWIN version of CrystalQuartz to plug Quartz.NET Scheduler viewer into your application.
 
-## 1. Setup ##
+## 1 Setup ##
 
 As a first step, you need to install [CrystalQuartz.Owin](http://nuget.org/List/Packages/CrystalQuartz.Owin) NuGet package to the target project:
 
@@ -8,7 +8,7 @@ As a first step, you need to install [CrystalQuartz.Owin](http://nuget.org/List/
 
 That will add a `CrystalQuartz.Owin.dll` reference to your project. The `CrystalQuartz.Owin.dll` is a single dll that contains all the resources needed for CrystalQuartz to work.
 
-## 2. Configuration ##
+## 2 Configuration ##
 
 As a next step, you need to hook CrystalQuartz middleware into your OWIN environment. It should be done by calling `UseCrystalQuartz` extension method at the moment of pipeline initialization, usualy it is in `Startup.cs` file. The generic syntax for panel configuration looks like this:
 
@@ -191,3 +191,15 @@ public void Configuration(IAppBuilder app)
 
 * `Path` is a url component for the panel. Default is `/quartz`
 * `CustomCssUrl` - a valid url (absolute or relative) to load additional css styles to the panel.
+
+3 Running the panel
+
+Once the configuration is done, you can run your project and navigate to `http://YOUR_URL/quartz` to see the panel UI. 
+
+4 Examples
+
+Please check these forking samples demonstrating different cases of using CrystalQuartz with OWIN environment:
+
+- [OWIN Self-hosted console app example](//github.com/guryanovev/CrystalQuartz/tree/master/examples/01_Owin_SelfHosted)
+- [OWIN Simple site](//github.com/guryanovev/CrystalQuartz/tree/master/examples/02_Owin_Web_Simple)
+- [OWIN Web site + remote](//github.com/guryanovev/CrystalQuartz/tree/master/examples/03_Owin_Web_Remote)
