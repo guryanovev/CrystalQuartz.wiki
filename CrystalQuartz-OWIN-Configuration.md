@@ -2,6 +2,8 @@ This article describes how you can use OWIN version of CrystalQuartz to plug [Qu
 
 1. [Setup](#1-setup)
 2. [Configuration](#2-configuration)
+3. [Running](#3-running-the-panel)
+4. [Examples](#4-examples)
 
 ## 1 Setup ##
 
