@@ -1,5 +1,14 @@
  * **April, 2017**
-   * added an ability to create triggers for existing jobs
+   <details> 
+       <summary>added an ability to create triggers for existing jobs</summary>
+       <p>
+   <h3>Add Trigger option in Job dropdown:</h3>
+   <img src="http://guryanovev.github.io/CrystalQuartz/add_trigger_1.png" title="Add trigger option">
+   <h3>Add Trigger form:</h3>
+   <img src="http://guryanovev.github.io/CrystalQuartz/add_trigger_2.png" title="Add trigger option">
+       </p>
+   </details>
+   
  * **January, 2017**
    * configurable URL for the panel
  * **June, 2016**
