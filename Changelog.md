@@ -3,7 +3,7 @@
    * make NuGet packages multi-target.
    
  * **September, 2017**
-   * complete UI rework to introduce new compack layout for groups, jobs and triggers;
+   * complete UI rework to introduce new compact layout for groups, jobs and triggers;
    * realtime events UI.
 
  * **April, 2017**
