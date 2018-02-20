@@ -1,3 +1,11 @@
+ * **February, 2018**
+   * support for Quartz v3;
+   * make NuGet packages multi-target.
+   
+ * **September, 2017**
+   * complete UI rework to introduce new compack layout for groups, jobs and triggers;
+   * realtime events UI.
+
  * **April, 2017**
    <details> 
        <summary>added an ability to create triggers for existing jobs</summary>
@@ -10,10 +18,10 @@
    </details>
    
  * **January, 2017**
-   * configurable URL for the panel
+   * configurable URL for the panel.
  * **June, 2016**
-   * OWIN support
-   * actions UI reworked
+   * OWIN support;
+   * actions UI reworked.
  * **January, 2016**
    * ability to set custom styles.
  * **March, 2015**
