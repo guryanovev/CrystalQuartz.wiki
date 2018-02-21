@@ -2,9 +2,8 @@ Version 6 of CrystalQuartz panel introduces few breaking changes so minor code f
 
 1. For **CrystalQuartz.Owin** package, the `IScheduler` instance can not be passed to `UseCrystalQuartz` any more. A Func returning the scheduler should be used instead:
 
-    Old code
+    Old Code
     ```C#
-    // LEGACY
     app.UseCrystalQuartz(scheduler);
     ```
     New code
