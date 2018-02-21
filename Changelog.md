@@ -1,4 +1,4 @@
- * **February, 2018**
+ * **February, 2018** [[breaking changes|Migration-to-v6]]
    * support for Quartz v3;
    * make NuGet packages multi-target.
    
