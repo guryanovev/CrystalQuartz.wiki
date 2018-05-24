@@ -1,3 +1,6 @@
+ * **May, 2018**
+   * ASP.NET Core /.NET Standard support.
+
  * **February, 2018** [[breaking changes|Migration-to-v6]]
    * support for Quartz v3;
    * make NuGet packages multi-target.
