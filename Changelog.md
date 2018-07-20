@@ -1,7 +1,11 @@
- * **May, 2018**
+ * **July, 2018 - v6.8.1**
+   * server offline mode;
+   * improved timeline tooltips.
+
+ * **May, 2018 - v6.4.1**
    * ASP.NET Core /.NET Standard support.
 
- * **February, 2018** [[breaking changes|Migration-to-v6]]
+ * **February, 2018 - v6.0** [[breaking changes|Migration-to-v6]]
    * support for Quartz v3;
    * make NuGet packages multi-target.
    
