@@ -1,3 +1,13 @@
+ * **August, 2018 - 6.9.0-alpha**
+   * timeline tooltip cosmetic fixes
+   <details> 
+       <summary>trigger fire details dialog (opens on timeline item click)</summary>
+       <p>
+   <img src="http://guryanovev.github.io/CrystalQuartz/fire_details_dialog.png" title="Fire details dialog">
+       </p>
+   </details>
+   
+
  * **July, 2018 - v6.8.1**
    * server offline mode;
    * improved timeline tooltips.
